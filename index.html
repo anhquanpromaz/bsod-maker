@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BSOD Maker</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        div[class="control-panel"],
+        [class="result"] {
+            background: linear-gradient(180deg, rgb(0, 0, 0), rgba(0, 30, 99, 0.85));
+        }
+
+        div[class="root"] {
+            background: linear-gradient(0deg, rgb(0, 0, 0), rgba(0, 30, 99, 0.85));
+        }
+
+        input {
+            border: 2px solid white;
+            border-radius: 10px;
+            width: 50%;
+            aspect-ratio: 10/1;
+            padding: 2px;
+            margin: 2px;
+            font-family: Quicksand;
+            font-size: 15px;
+            font-weight: 500;
+            background-color: black;
+            color: white;
+        }
+
+        input[type="color"] {
+            border: 2px solid white;
+            border-radius: 10px;
+            width: 25%;
+            height: 30px;
+            padding: 2px;
+            margin: 2px;
+            font-family: Quicksand;
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        input[type="checkbox"] {
+            accent-color: #111;
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        span {
+            color: white;
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        button {
+            border: 2px solid white;
+            border-radius: 25px;
+            background-color: black;
+            color: white;
+            width: 15%;
+            aspect-ratio: 1.9/1;
+            margin: 2px;
+            font-family: Quicksand;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            background-color: #222;
+        }
+
+        select {
+            font-family: Quicksand;
+            font-weight: 700;
+            border: 2px solid white;
+            background-color: black;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        option {
+            cursor: pointer;
+        }
+
+        h2,
+        h3 {
+            color: white;
+
+        }
+
+        h3 {
+            font-size: 5px;
+        }
+    </style>
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&display=swap"
+        crossorigin="anonymous">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        crossorigin="anonymous">
+    <link rel="icon" href="./bsod.png">
+</head>
+
+<body style="background-color: black;">
+    <!-- x_x -->
+    <!-- Err -->
+    <!-- Err -->
+    <div class="main" style="display: flex; flex-direction: column; align-items: center;">
+        <div id="root" class="root"
+            style="display: flex; flex-direction: column; align-items: center; width: 100vw;">
+            <div class="control-panel"
+                style="font-family: Quicksand; border: 2px solid white; border-radius: 40px; padding: 15px; width: fit-content; height: fit-content; margin: 15px;">
+                <h2>Edit your own BSOD with some options there.</h2>
+                <span style="font-weight: 700;">Level of your options:</span>
+                <select id="level-of-options">
+                    <option value="basic">Basic</option>
+                    <option value="intermediate">Intermediate</option>
+                    <option value="advanced">Advanced</option>
+                    <option value="high">High-Level</option>
+                </select>
+                <br>
+                <br>
+                <span>Emoji: </span><input id="emoji-edit" value=":("><br>
+                <span>Message: </span><input id="crash-msg-edit"
+                    value="Your PC has ran into a problem and needs to restart. We're just collecting some error info, and then we'll restart for you."><br>
+                <span>Completed: </span><input id="completed-edit" value=20><br>
+                <span>Help Page: </span><input id="help-url-edit" type="url"
+                    value="https://www.windows.com/stopcode"><br>
+                <span>QR Code (Page Image): </span><input id="qr-code-url-edit" type="url"
+                    placeholder="A direct url..."><br>
+                <span>Or browse an image from your device:</span><input id="qr-code-src-edit" type="file"
+                    accept="image/*" style="display: none"><button id="qr-code-src-btn">Select one</button><br>
+                <div class="sc">
+                    <span>Custom Stop Code: </span><input id="stop-code-edit" value="CRITICAL_PROCESS_DIED"><br>
+                    <span>Or select one available:</span>
+                </div>
+                <br>
+                <br>
+                <div class="intermediate">
+                    <h2>Intermediate:</h2>
+                    <span>Custom Completed Text: </span><input id="c-text-edit" value=" completed"><br>
+                    <span>Percent sign</span><input type="checkbox" id="is-percent" checked><br>
+                </div><br>
+                <div class="advanced">
+                    <h2>Advanced:</h2>
+                    <span>Custom Info Text: </span><input id="infot-edit"
+                        value="For more information about this issue and possible fixes, visit @url"><br>
+                    <span>Code Type: </span><input id="oc-edit" value="Stop code"><br>
+                    <span>Custom Supports Text: </span><input id="csupports-edit"
+                        value="If you call for a support person, give them this info:/n@code-type: @code"><br>
+                </div><br>
+                <div class="high">
+                    <h2>High Options:</h2>
+                    <span>Screen of Death color: </span><input id="bgcolor-edit" type="color" value="#6161ff" oninput="
+                    document.querySelector('.bsodr').style.backgroundColor = this.value;
+                    "><br>
+                    <span>Text color: </span><input id="tcolor-edit" type="color" value="#ffffff" oninput="
+                    document.querySelector('.bsodr').style.color = this.value;
+                    "><br>
+                    <span>Main font for SOD: </span><select id="font-selector"
+                        onchange='document.querySelector(".bsodr").style.fontFamily = editorElements.fs.value'></select>
+                    <script>
+                        async function getSystemFonts() {
+                            if (!('queryLocalFonts' in window)) {
+                                console.log('This browser does not support Local Font Access API.');
+                                return [];
+                            }
+
+                            try {
+                                const fonts = await window.queryLocalFonts();
+                                const families = [...new Set(fonts.map((f) => f.family))].sort();
+                                console.log('Total face:', fonts.length);
+                                console.log('List of family:', families);
+                                return families;
+                            } catch (err) {
+                                console.error('Cant access fonts:', err);
+                                return [];
+                            }
+                        }
+
+                        function populateFontSelect(families = [undefined]) {
+                            const fontsSlt = document.getElementById('font-selector');
+                            if (!fontsSlt || families.length === 0) return;
+                            families.forEach((item) => {
+                                const opt = document.createElement('option');
+                                opt.value = item;
+                                opt.label = item;
+                                fontsSlt.appendChild(opt);
+                            })
+                            fontsSlt.value = "Verdana";
+                            editorElements.fs = fontsSlt;
+                        }
+                    </script>
+                </div><br>
+            </div>
+
+            <div class="result"
+                style="font-family: Quicksand; border: 2px solid white; border-radius: 40px; padding: 15px; width: fit-content; height: fit-content; margin: 15px;">
+                <span>Here is the result:</span>
+                <div class="bsodr"
+                    style="width: 80%; aspect-ratio: 640/360; background-color: #6161ff; color: white; display: flow-root; overflow: hidden; font-family: Verdana, Geneva, Tahoma, sans-serif, Arial, sans-serif;">
+                    <p id="emoji-show" style="font-size: 85px; margin-top: 30px; margin-left: 50px;"></p>
+                    <p id="msg-show" style="font-size: 13px; margin-left: 50px; max-width: 59%;"></p>
+                    <br>
+                    <p id="process-show" style="font-size: 13px; margin-left: 50px; max-width: 55%;"></p>
+                    <br>
+                    <div style="display: flex; align-items: flex-start; gap: 10px;">
+                        <img id="qrcode-show" style="margin-left: 50px;">
+                        <div style="display: flex; flex-direction: column; min-width: 0;">
+                            <p id="tylink" style="font-size: 10px; margin-left: 10px;"></p>
+                            <br>
+                            <p id="supports" style="font-size: 9px; margin-left: 10px;"></p>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <div style="display: flex; flex-direction: row;">
+                        <button id="download-bsod">Download this BSOD</button>
+                        <div style="display: flex; flex-direction: column;">
+                            <input id="file.name" placeholder="File name..." style="width: 300px;">
+                            <select id="file.ex" style="height: 35px;">
+                                <option value="png">.png</option>
+                                <option value="svg">.svg</option>
+                            </select>
+                        </div>
+                    </div>
+                    <p id="friendly-text" style="color: red; font-weight: 700;"></p>
+                </div>
+            </div>
+        </div>
+        <button id="tts" style="width: 150px;" onclick="document.getElementById('root').style.flexDirection = document.getElementById('root').style.flexDirection === 'column'?'row':'column';">Turn this system</button>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/html-to-image/dist/html-to-image.js"></script>
+    <script>
+        function getElementsByCleanClass(className) {
+            if (typeof className !== "string") return [];
+            const cleanName = className.replace(/^\./, "").trim();
+            if (!cleanName) return [];
+            return Array.from(document.getElementsByClassName(cleanName));
+        }
+
+        function showElements(className) {
+            for (const el of getElementsByCleanClass(className)) {
+                el.hidden = false;
+                if (el.style.display === "none") el.style.removeProperty("display");
+            }
+        }
+
+        function hideElements(className) {
+            for (const el of getElementsByCleanClass(className)) {
+                el.hidden = true;
+            }
+        }
+        hideElements("intermediate"); hideElements("advanced"); hideElements("high");
+        function setupElements() {
+            const editor = {
+                emoji: document.getElementById("emoji-edit"),
+                crashMsg: document.getElementById("crash-msg-edit"),
+                completed: document.getElementById("completed-edit"),
+                helpUrl: document.getElementById("help-url-edit"),
+                QRCodeURLImg: document.getElementById("qr-code-url-edit"),
+                QRCodeSRCImg: document.getElementById("qr-code-src-edit"),
+                QRCodeSRCBtn: document.getElementById("qr-code-src-btn"),
+                stopCode: document.getElementById("stop-code-edit"),
+                cText: document.getElementById("c-text-edit"),
+                aP: document.getElementById("is-percent"),
+                cIT: document.getElementById("infot-edit"),
+                oC: document.getElementById("oc-edit"),
+                s: document.getElementById("csupports-edit"),
+                sodC: document.getElementById("bgcolor-edit"),
+                optsLvl: document.getElementById("level-of-options"),
+            };
+            const result = {
+                emoji: document.getElementById("emoji-show"),
+                msg: document.getElementById("msg-show"),
+                pr: document.getElementById("process-show"),
+                qr: document.getElementById("qrcode-show"),
+                ins: document.getElementById("tylink"),
+                s: document.getElementById("supports"),
+                d: document.getElementById("download-bsod"),
+                f: {
+                    n: document.getElementById("file.name"),
+                    e: document.getElementById("file.ex"),
+                },
+                ft: document.getElementById("friendly-text"),
+            };
+            return {
+                e: editor,
+                r: result,
+            };
+        };
+        const AllStopCodes = [
+            "APC_INDEX_MISMATCH",
+            "ATTEMPTED_EXECUTE_OF_NOEXECUTE_MEMORY",
+            "ATTEMPTED_WRITE_TO_READONLY_MEMORY",
+            "BAD_POOL_CALLER",
+            "BAD_POOL_HEADER",
+            "BAD_SYSTEM_CONFIG_INFO",
+            "CLOCK_WATCHDOG_TIMEOUT",
+            "CRITICAL_PROCESS_DIED",
+            "CRITICAL_STRUCTURE_CORRUPTION",
+            "DATA_BUS_ERROR",
+            "DPC_WATCHDOG_VIOLATION",
+            "DRIVER_CORRUPTED_EXPOOL",
+            "DRIVER_IRQL_NOT_LESS_OR_EQUAL",
+            "DRIVER_OVERAN_STACK_BUFFER",
+            "DRIVER_POWER_STATE_FAILURE",
+            "DRIVER_UNLOADED_WITHOUT_CANCELLING_PENDING_OPERATIONS",
+            "DRIVER_VERIFIER_DETECTED_VIOLATION",
+            "DRIVER_VERIFIER_IOMANAGER_VIOLATION",
+            "FAT_FILE_SYSTEM",
+            "FAULTY_HARDWARE_CORRUPTED_PAGE",
+            "HAL_INITIALIZATION_FAILED",
+            "INACCESSIBLE_BOOT_DEVICE",
+            "INTERNAL_POWER_ERROR",
+            "INVALID_PROCESS_ATTACH_ATTEMPT",
+            "IRQL_NOT_LESS_OR_EQUAL",
+            "KERNEL_AUTO_BOOST_INVALID_LOCK_RELEASE",
+            "KERNEL_DATA_INPAGE_ERROR",
+            "KERNEL_MODE_HEAP_CORRUPTION",
+            "KERNEL_SECURITY_CHECK_FAILURE",
+            "KERNEL_STACK_INPAGE_ERROR",
+            "KMODE_EXCEPTION_NOT_HANDLED",
+            "MACHINE_CHECK_EXCEPTION",
+            "MEMORY_MANAGEMENT",
+            "NTFS_FILE_SYSTEM",
+            "PAGE_FAULT_IN_NONPAGED_AREA",
+            "PFN_LIST_CORRUPT",
+            "PROCESS_INITIALIZATION_FAILED",
+            "QUOTA_UNDERFLOW",
+            "REFERENCE_BY_POINTER",
+            "REGISTRY_ERROR",
+            "RESOURCE_NOT_OWNED",
+            "SECURITY_SYSTEM",
+            "SERVICE_SYSTEM_EXCEPTION",
+            "SESSION_HAS_VALID_POOL_ON_EXIT",
+            "SPECIAL_POOL_DETECTED_MEMORY_CORRUPTION",
+            "STORE_DATA_STRUCTURE_CORRUPTION",
+            "SYSTEM_LICENSE_VIOLATION",
+            "SYSTEM_SERVICE_EXCEPTION",
+            "SYSTEM_THREAD_EXCEPTION_NOT_HANDLED",
+            "THREAD_STUCK_IN_DEVICE_DRIVER",
+            "UNEXPECTED_KERNEL_MODE_TRAP",
+            "UNEXPECTED_STORE_EXCEPTION",
+            "UNMOUNTABLE_BOOT_VOLUME",
+            "VIDEO_DXGKRNL_FATAL_ERROR",
+            "VIDEO_MEMORY_MANAGEMENT_INTERNAL",
+            "VIDEO_SCHEDULER_INTERNAL_ERROR",
+            "VIDEO_TDR_FAILURE",
+            "VIDEO_TDR_TIMEOUT_DETECTED",
+            "WHEA_UNCORRECTABLE_ERROR"
+        ];
+        const editorElements = setupElements().e;
+        const resultElements = setupElements().r;
+        editorElements.stopCode.addEventListener('input', (e) => {
+            editorElements.stopCode.value = editorElements.stopCode.value.toUpperCase();
+            editorElements.stopCode.value = editorElements.stopCode.value.replaceAll(" ", "_");
+            editorElements.stopCode.value = editorElements.stopCode.value.replaceAll("-", "");
+        });
+        editorElements.stopCode.addEventListener('change', (e) => {
+            if (editorElements.stopCode.value === "") {
+                editorElements.stopCode.value = "CRITICAL_PROCESS_DIED";
+            }
+        });
+        const scArea = document.querySelector(".sc");
+        const stopCodeSelection = document.createElement('select');
+        AllStopCodes.forEach((item) => {
+            const opt = document.createElement("option");
+            opt.value = item;
+            opt.label = item;
+            stopCodeSelection.appendChild(opt);
+        });
+        scArea.appendChild(stopCodeSelection);
+        stopCodeSelection.value = "CRITICAL_PROCESS_DIED";
+        stopCodeSelection.addEventListener('change', (e) => {
+            editorElements.stopCode.value = stopCodeSelection.value;
+        });
+        let imgSrc = "./qr.png";
+        editorElements.QRCodeSRCBtn.addEventListener('click', () => {
+            editorElements.QRCodeSRCImg.click();
+        });
+        editorElements.QRCodeSRCImg.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            imgSrc = URL.createObjectURL(file);
+        })
+        editorElements.QRCodeURLImg.addEventListener('input', (e) => {
+            URL.revokeObjectURL(imgSrc);
+            imgSrc = editorElements.QRCodeURLImg.value;
+        });
+        let o = true;
+        function sleep(ms = 1000) {
+            return new Promise(resolve => setTimeout(resolve, ms));
+        };
+
+        function returnXZ(rad, dist) {
+            return [
+                Math.sin(rad),
+                Math.cos(rad),
+            ]
+        };
+        function getElementPos(el) {
+            const rect = el.getBoundingClientRect();
+            return [
+                rect.left + window.scrollX + rect.width / 2,
+                rect.top + window.scrollY + rect.height / 2,
+            ];
+        };
+        function setShadow(el) {
+            const thispos = getElementPos(el);
+            const dir = Math.atan2(mousePos.y - thispos[1], mousePos.x - thispos[0]);
+            const dist = 100 / (Math.hypot(mousePos.y - thispos[1], mousePos.x - thispos[0]) / 10);
+            let dx = returnXZ(dir, dist)[0].toFixed(2);
+            let dz = returnXZ(dir, dist)[1].toFixed(2);
+            el.style.filter = `drop-shadow(${dx}px ${dz}px ${dist}px rgba(255, 255, 255, 0.3))`;
+        }
+        let mousePos = { x: 0, y: 0 }; window.addEventListener("mousemove", (e) => { mousePos.x = e.pageX; mousePos.y = e.pageY });
+        async function updateByRealtime() {
+            while (o) {
+                resultElements.emoji.innerText = editorElements.emoji.value;
+                resultElements.msg.innerText = editorElements.crashMsg.value;
+                if (editorElements.aP.checked) { resultElements.pr.innerText = `${editorElements.completed.value}%${editorElements.cText.value}`; }
+                else { resultElements.pr.innerText = `${editorElements.completed.value}${editorElements.cText.value}`; }
+                resultElements.qr.src = imgSrc;
+                resultElements.qr.style.width = '50px';
+                resultElements.ins.innerText = editorElements.cIT.value.replaceAll("@url", editorElements.helpUrl.value);
+                resultElements.s.innerText = editorElements.s.value.replaceAll("/n", "\n").replaceAll("@code-type", editorElements.oC.value).replaceAll("@code", editorElements.stopCode.value);
+
+                document.querySelectorAll(".main *").forEach((el) => { if (!Boolean(el.parentElement?.closest(".bsodr"))) setShadow(el); });
+                await sleep(50);
+            }
+        };
+
+        window.addEventListener('beforeunload', () => {
+            o = false;
+        });
+        updateByRealtime();
+        async function exportDivAsImg(className, name, format) {
+            const node = document.querySelector(`.${className}`);
+            if (!node) return;
+            const options = { cacheBust: true };
+            let dataUrl;
+            if (format === 'svg') {
+                dataUrl = await htmlToImage.toSvg(node, options);
+            } else if (format === 'png') {
+                dataUrl = await htmlToImage.toPng(node, options);
+            } else {
+                return;
+            }
+            const link = document.createElement('a');
+            link.download = `${name}.${format}`;
+            link.href = dataUrl;
+            link.click();
+        }
+        resultElements.d.addEventListener('click', () => {
+            if (!resultElements.f.n.value) {
+                resultElements.ft.style.color = 'red';
+                resultElements.ft.innerText = "You must type a valid name!";
+                return;
+            };
+            resultElements.ft.style.color = 'green';
+            resultElements.ft.innerText = "Success! Downloading this Screen of Death for you...";
+
+            exportDivAsImg("bsodr", resultElements.f.n.value, resultElements.f.e.value);
+        })
+        editorElements.optsLvl.addEventListener('change', async () => {
+            let families = await getSystemFonts();
+            if (families.length === 0) return;
+            populateFontSelect(families);
+            const nLvl = editorElements.optsLvl.value;
+            if (nLvl === "basic") {
+                hideElements("intermediate");
+                hideElements("advanced");
+                hideElements("high");
+            } if (nLvl === "intermediate") {
+                showElements("intermediate");
+                hideElements("advanced");
+                hideElements("high");
+            } if (nLvl === "advanced") {
+                showElements("intermediate");
+                showElements("advanced");
+                hideElements("high");
+            } if (nLvl === "high") {
+                showElements("intermediate");
+                showElements("advanced");
+                showElements("high");
+            }
+        })
+    </script>
+    <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><!-- CREDITS --><br><br><br><br><br>
+    <h3>Credits:</h3>
+    <h3>Author: NGUYỄN NHO ANH QUÂN</h3>
+</body>
+
+</html>
